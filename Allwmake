@@ -127,6 +127,37 @@ case "$apps_flag" in
         ;;
 esac
 
+# GeN-Foam (libOFSolvers) builds against the user's myIntermediate/myTurbulence
+if [ "$apps_flag" = "all" ] || [ "$apps_flag" = "genfoam" ]
+then
+    # headers must come from the tree whose libraries are in FOAM_USER_LIBBIN
+    if [ -d "$WM_PROJECT_USER_DIR/src/myIntermediate" ] && [ "$LIB_USER_SRC" != "$WM_PROJECT_USER_DIR/src" ]
+    then
+        [ -n "$LIB_USER_SRC" ] && echo "Note: LIB_USER_SRC=$LIB_USER_SRC replaced by $WM_PROJECT_USER_DIR/src"
+        export LIB_USER_SRC="$WM_PROJECT_USER_DIR/src"
+    fi
+    for d in myIntermediate myTurbulence
+    do
+        if [ ! -d "$LIB_USER_SRC/$d/lnInclude" ]
+        then
+            printf "${RED}Error${NC}: $LIB_USER_SRC/$d/lnInclude not found.\n"
+            echo "Build the user libraries first and set LIB_USER_SRC to their src/"
+            echo "(e.g. source <tp2606>/etc/sourceme.sh)."
+            exit 1
+        fi
+    done
+    for l in lagrangianMyIntermediate lagrangianMyTurbulence
+    do
+        if [ ! -f "$FOAM_USER_LIBBIN/lib$l.so" ]
+        then
+            printf "${RED}Error${NC}: $FOAM_USER_LIBBIN/lib$l.so not found.\n"
+            echo "Build the user libraries first (./Allwmake in <tp2606>)."
+            exit 1
+        fi
+    done
+    echo "    LIB_USER_SRC: $LIB_USER_SRC"
+fi
+
 echo "===================="
 echo "Build foamForNuclear"
 echo "===================="

@@ -104,6 +104,25 @@ j4 is telling your compiler to use 4 cores. You can use as many as your system a
 For more information, please visit the [foamForNuclear documentation](https://foamfornuclear.gitlab.io/foamForNuclear/standard/usersguide/installation.html)
 
 
+### Building this fork
+
+GeN-Foam in this fork (`libOFSolvers`: msfrParcelFoam, nuclearParcelFoam)
+links the user libraries `lagrangianMyIntermediate`/`lagrangianMyTurbulence`
+from [nuclearLagrangianFoam2606](https://github.com/tpernatsch/nuclearLagrangianFoam2606).
+Build that repository first, then, in the same shell:
+
+```bash
+source <OpenFOAM-v2606>/etc/bashrc
+source <nuclearLagrangianFoam2606>/etc/sourceme.sh   # FOAM_USER_*BIN, LIB_USER_SRC
+git clone https://github.com/tpernatsch/foamForNuclearTPernatsch.git
+cd foamForNuclearTPernatsch
+./Allwmake -j16 --apps genfoam
+```
+
+Libraries and GeN-Foam are installed in nuclearLagrangianFoam2606's
+`platforms/` directory; source the same two files before running cases.
+`Allwmake` stops early if the user libraries are not built or not found.
+
 ## Suggested set-up
 
 foamForNuclear is a large, modular OpenFOAM®-based codebase, and a capable editor makes navigating it considerably easier. A convenient set-up is **[Visual Studio Code](https://code.visualstudio.com/)** paired with an AI coding assistant such as **[Claude Code](https://www.anthropic.com/claude-code)** or **[OpenAI Codex](https://openai.com/codex/)**.

@@ -118,7 +118,6 @@ private:
 
     volScalarField T_;
     volScalarField p_rgh_;
-    volVectorField vort_;
 
     autoPtr<incompressible::turbulenceModel> turbulence_;
 

@@ -160,19 +160,6 @@ Foam::solvers::nuclearParcelFoam::nuclearParcelFoam
         ),
         mesh_
     ),
-    vort_
-    (
-        IOobject
-        (
-            "vort",
-            mesh_.time().timeName(),
-            mesh_,
-            IOobject::NO_READ,
-            IOobject::AUTO_WRITE
-        ),
-        mesh_,
-        dimensionedVector("zero", dimensionSet(0, 0, -1, 0, 0, 0, 0), vector::zero)
-    ),
     turbulence_
     (
         incompressible::turbulenceModel::New(U_, phi_, laminarTransport_)
@@ -304,7 +291,6 @@ Foam::solvers::nuclearParcelFoam::nuclearParcelFoam
         rhoInf_,
         U_,
         muc_,
-        vort_,
         T_,
         g_
     ),
@@ -350,7 +336,6 @@ void Foam::solvers::nuclearParcelFoam::correctPhysics()
     {
         #include "include/equations/UEqn.H"
 
-        vort_ = fvc::curl(U_);
         #include "include/equations/TEqn.H"
 
         while (pimple_.correct())
